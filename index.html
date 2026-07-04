@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BQIcons — Icon Library for Flutter</title>
+  <meta name="description"
+    content="Browse 5000+ open source SVG icons from the bqicons Flutter package. Search, preview, and copy code snippets.">
+
+  <!-- Bootstrap 5 (for modal only) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Custom Design System -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ─── NAVBAR ─── -->
+  <nav class="navbar-custom">
+    <div class="navbar-inner">
+      <div class="brand">
+        <div class="brand-logo">⚡</div>
+        <span class="brand-name">BQIcons</span>
+        <span class="brand-version">v2.0</span>
+      </div>
+
+      <div class="nav-right">
+        <div class="nav-stat d-none d-sm-flex">
+          <span id="total-icons-count">0</span>&nbsp;icons
+        </div>
+        <a href="https://github.com/kavimarkstar/bqicons" target="_blank" class="btn-github">
+          <i class="bi bi-github"></i>
+          GitHub
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ─── APP LAYOUT ─── -->
+  <div class="app-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-section-label">Icon Families</div>
+      <div class="list-group category-list-group" id="category-list">
+        <!-- Dynamically populated -->
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="main-content">
+
+      <!-- Sticky Search Bar -->
+      <div class="search-bar-wrap">
+        <div class="search-container">
+          <i class="bi bi-search search-icon"></i>
+          <input type="text" id="search-input" class="search-input"
+            placeholder="Search icons… (e.g. arrow, home, star)">
+          <button id="clear-search-btn" class="clear-search-btn" title="Clear">
+            <i class="bi bi-x"></i>
+          </button>
+          <div class="search-kbd d-none d-md-flex">
+            <span class="kbd">⌘</span><span class="kbd">K</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Meta strip -->
+      <div class="content-meta">
+        <span class="meta-count">
+          <strong id="filtered-count">0</strong> icons
+        </span>
+        <span class="meta-tip">
+          <i class="bi bi-mouse2"></i> Click to copy
+        </span>
+      </div>
+
+      <!-- Icon Grid -->
+      <div class="grid-wrapper">
+        <div class="icons-grid" id="icons-grid"></div>
+
+        <!-- Empty state -->
+        <div id="no-results" class="d-none">
+          <div class="empty-icon"><i class="bi bi-search-heart"></i></div>
+          <h4>No icons found</h4>
+          <p>Try different keywords or select another icon family.</p>
+        </div>
+
+        <!-- Infinite scroll sentinel -->
+        <div id="sentinel"></div>
+      </div>
+    </div><!-- /main-content -->
+
+  </div><!-- /app-layout -->
+
+
+  <!-- ─── DETAIL MODAL ─── -->
+  <div class="modal fade" id="iconDetailModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content modal-content-custom">
+        <div class="modal-header modal-header-custom">
+          <h5 class="modal-title" id="modalIconTitle">Icon</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body px-4 pt-4 pb-3">
+
+          <div class="modal-icon-display" id="modalIconPreview"></div>
+          <p id="modalIconCategory" class="text-center"></p>
+
+          <!-- Dart snippet -->
+          <div class="code-block-wrapper">
+            <div class="snippet-label">Flutter · Dart</div>
+            <pre class="code-block" id="dartSnippet"></pre>
+            <button class="btn-copy-code" id="copyDartBtn">copy</button>
+          </div>
+
+          <!-- SVG path -->
+          <div class="code-block-wrapper">
+            <div class="snippet-label">Asset path</div>
+            <pre class="code-block" id="pathSnippet"></pre>
+            <button class="btn-copy-code" id="copyPathBtn">copy</button>
+          </div>
+
+          <!-- HTML tag -->
+          <div class="code-block-wrapper">
+            <div class="snippet-label">HTML</div>
+            <pre class="code-block" id="htmlSnippet"></pre>
+            <button class="btn-copy-code" id="copyHtmlBtn">copy</button>
+          </div>
+        </div>
+        <div class="modal-footer modal-footer-custom">
+          <button type="button" class="btn btn-sm btn-secondary rounded-2" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to top -->
+  <button id="back-to-top" class="back-to-top" title="Back to top">
+    <i class="bi bi-arrow-up"></i>
+  </button>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="icons_data.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
