@@ -11927,6 +11927,20 @@ const ICONS_DATA = [
     ]
   },
   {
+    "category": "SocialIcons",
+    "fileName": "social_icon.dart",
+    "icons": [
+      {
+        "name": "google_color",
+        "path": "assets/icons/social/google.svg"
+      },
+      {
+        "name": "facebook_color",
+        "path": "assets/icons/social/facebook.svg"
+      }
+    ]
+  },
+  {
     "category": "SoftwareMansionCurvedLinee",
     "fileName": "software-mansion-curved-line-icons.dart",
     "icons": [
